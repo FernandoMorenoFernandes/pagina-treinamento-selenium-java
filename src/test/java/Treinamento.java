@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -117,6 +118,34 @@ public class Treinamento {
         driver.findElement(By.linkText("Voltar")).click();
         Assertions.assertEquals("Voltou!", driver.findElement(By.id("resultado")).getText());
         driver.quit();
+    }
+
+    @Test
+    public void verificarAlert() {
+        WebDriver driver = new ChromeDriver();
+        driver.get("file:///" + System.getProperty("user.dir") + "/src/test/resources/componentes.html");
+        driver.findElement(By.id("alert")).click();
+        Alert alert = driver.switchTo().alert();
+        String texto = alert.getText();
+        Assertions.assertEquals("Alert Simples", texto);
+        alert.accept();
+        driver.findElement(By.id("elementosForm:nome")).sendKeys(texto);
+        Assertions.assertEquals(texto, driver.findElement(By.id("elementosForm:nome")).getAttribute("value"));
+        driver.quit();
+    }
+
+    @Test
+    public void verificarPromptAlert(){
+        WebDriver driver = new ChromeDriver();
+        driver.get("file:///" + System.getProperty("user.dir") + "/src/test/resources/componentes.html");
+        driver.findElement(By.id("confirm")).click();
+        Alert alert = driver.switchTo().alert();
+        String texto = alert.getText();
+        Assertions.assertEquals("Confirm Simples", texto);
+        alert.accept();
+        String textoConfirm = alert.getText();
+        Assertions.assertEquals("Confirmado", textoConfirm);
+        //alert.accept();
     }
 
 }
