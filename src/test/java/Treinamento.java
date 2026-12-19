@@ -145,7 +145,7 @@ public class Treinamento {
         alert.accept();
         String textoConfirm = alert.getText();
         Assertions.assertEquals("Confirmado", textoConfirm);
-        //alert.accept();
+        alert.accept();
     }
 
 }
